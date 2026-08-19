@@ -48,4 +48,27 @@ public class login_steps
 	}
 	
 	
+	@When("user enters invalid username {string}")
+	public void user_enters_invalid_username(String userName) {
+		driver.findElement(By.cssSelector("#user-name")).sendKeys(userName);
+	    System.out.println("Entered invalid username: "+userName);
+	}
+
+	@When("user enters invalid password {string}")
+	public void user_enters_invalid_password(String password) {
+		driver.findElement(By.cssSelector("#password")).sendKeys(password);
+	    System.out.println("Enered invalid Password :"+password);
+	}
+
+	@Then("user should see the error message")
+	public void user_should_see_the_error_message() {
+	   String ActualResult = driver.findElement(By.xpath("//h3[@data-test='error']")).getText();
+	   String ExpectedResult="Epic sadface: Username and password do not match any user in this service";
+	   
+	   Assert.assertEquals(ActualResult,ExpectedResult);
+	   System.out.println("Error message is shown");
+	}
+	
+	
+	
 }
