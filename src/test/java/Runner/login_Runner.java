@@ -8,7 +8,9 @@ import io.cucumber.testng.CucumberOptions;
 	features="src\\test\\resources\\applicationtest\\login.feature",
 	
 	//glue = "package name of step definition class"
-	glue="Step_Definition"	
+	glue="Step_Definition",
+	
+	plugin = {"pretty"}
 )
 
 public class login_Runner extends AbstractTestNGCucumberTests{
