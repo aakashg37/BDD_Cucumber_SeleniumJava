@@ -38,27 +38,34 @@ public class products_Steps
 	@When("user adds {string} to the cart")
 	public void user_adds_to_the_cart(String itemName) throws InterruptedException {
 		 Thread.sleep(2000);
-	   List<WebElement> items=driver.findElements(By.xpath("//div[@class='inventory_item']//button"));
-		System.out.println("size :"+items.size());
+		 
+	   List<WebElement> items=driver.findElements(By.xpath("//div[@class='inventory_item']"));
+		//System.out.println("size :"+items.size());
+		
 	   for(WebElement item : items)
 	   {
 		   Thread.sleep(2000);
-		   String itemToAdd = item.getAttribute("id");
+		   //get the item/product name
+		   String itemToAdd = item.findElement(By.cssSelector(".inventory_item_name ")).getText();
+		 		   
 		   if(itemToAdd.equals(itemName)) {
-			   System.out.print(itemName);
-			   item.click();
+			   WebElement  btn=item.findElement(By.tagName("button"));
+			   btn.click();
 			   break;
 		   }
-		   System.out.println();
+		  
 	   }
 	  
-	   System.out.println("Item Added into cart");
+	   System.out.println("Item Added into cart: "+itemName);
 	}
 
-	@Then("cart should contain {int} item")
-	public void cart_should_contain_item(Integer int1) {
+	@Then("cart should contain {string} item")
+	public void cart_should_contain_item(String ExpectedQuantity) {
+	    String ActualQuantity = driver.findElement(By.cssSelector(".shopping_cart_badge")).getText();
+		
+	    Assert.assertEquals(ActualQuantity,ExpectedQuantity);
 	    
-		System.out.println("Item is in the cart :"+int1);
+		System.out.println("Item is in the cart : "+ExpectedQuantity);
 	}
 	
 	
