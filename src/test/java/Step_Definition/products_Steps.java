@@ -39,6 +39,7 @@ public class products_Steps
 	public void user_adds_to_the_cart(String itemName) throws InterruptedException {
 		 Thread.sleep(2000);
 		 
+	//get all the items
 	   List<WebElement> items=driver.findElements(By.xpath("//div[@class='inventory_item']"));
 		//System.out.println("size :"+items.size());
 		
